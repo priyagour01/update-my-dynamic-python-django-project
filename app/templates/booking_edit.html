@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Booking</title>
+</head>
+<body>
+    <h2>Edit Booking</h2>
+
+    <form method="POST">
+        <style>
+            body{
+                font-family: verdana;
+                font-size: 30px;
+                background-color: rgb(244, 197, 135);
+                font-weight: bold;
+                display: inline-block;
+            }
+        </style>
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" style="width: 100px; 
+        padding: 10px; 
+        font-size: 20px; 
+        font-family: verdana; 
+        font-weight: bold;">Update</button>
+        <a href="{% url 'booking' %}" style="color: black;">Cancel</a>
+    </form>
+    
+</body>
+</html>

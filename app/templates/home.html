@@ -1,0 +1,556 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+{% endblock %}
+{% block content %}
+<!-- <h1>Hello</h1> -->
+
+
+  {% comment %} <div class="hero">
+    <!-- Background Image -->
+    <img src="{% static 'image/mahindra-thar-lx-rwd-diesel-640.jpg' %}" alt="Luxury Car">
+    <div class="overlay"></div>
+
+  <!-- Content -->
+<div class="hero-content">
+  <h1>Need to Rent a Luxury Car?<br>Send A Request</h1>
+  <p>Complete the form below and we'll contact you as soon as possible</p>
+
+  <!-- Form -->
+  <form class="form-box" method="post">
+    {% csrf_token %}
+    <select name="location" required>
+      <option value="">Choose location</option>
+      <option value="delhi">Delhi</option>
+      <option value="mumbai">Mumbai</option>
+      <option value="bangalore">Bangalore</option>
+    </select>
+    <input type="date" name="date" required>
+    <input type="time" name="time" required>
+    <input type="text" name="drop_off" placeholder="Drop off location" required>
+    <button type="submit">+ SEND</button>
+  </form>
+
+  <!-- Success Message (sirf isi section ke andar) -->
+  {% if success %}
+    <div class="success-message" style="
+        margin-top:20px;
+        padding:10px;
+        border:1px solid #00cc00;
+        background:rgba(0,255,0,0.1);
+        color:#00ff00;
+        font-weight:bold;">
+      Thank you for your message. It has been sent.
+    </div>
+  {% endif %}
+</div>
+</div> {% endcomment %}
+
+<div class="hero">
+    <!-- Slideshow -->
+    <div class="slideshow">
+      <img src="{% static 'image/zoom1.png' %}" alt="Car 4">
+      <img src="{% static 'image/mahindra-thar-lx-rwd-diesel-640.jpg' %}" alt="Car 3">
+      <img src="{% static 'image/zoom2.png' %}" alt="Car 3">
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+      <h1>Need to Rent a Luxury Car?<br>Send A Request</h1>
+      <p>Complete the form below and we'll contact you as soon as possible</p>
+
+      <!-- Form -->
+  <form class="form-box" method="post">
+  {% csrf_token %}
+  <select name="location" required>
+    <option value="">Choose location</option>
+    <option value="delhi">Delhi</option>
+    <option value="mumbai">Mumbai</option>
+    <option value="bangalore">Bangalore</option>
+  </select>
+
+  <input type="date" name="date" required>
+  <input type="time" name="time" required>
+  <input type="text" name="drop_off" placeholder="Drop off location" required>
+
+  <button type="submit">+ SEND</button>
+  
+</form>
+
+       {% if success %}
+        <div class="success-message">
+          Thank you for your message. It has been sent.
+        </div>
+      {% endif %} 
+    </div>
+  </div>
+    
+<!-- ye neeche bala contant -->
+{% comment %} <div class="other-sections">
+  <h2>Our Luxury Cars</h2>
+  <p>Choose from premium cars across India...</p>
+  <!-- etc... -->
+</div> {% endcomment %}
+
+
+  <section class="section">
+    <!-- Left Side -->
+    <div class="section-left">
+      <h1>What We Provide Is The Luxury Transport And Most Comfortable Experience</h1>
+    </div>
+
+    <!-- Right Side -->
+    <div class="section-right">
+      <p>
+        Vivamus arcu felis bibendum ut tristique et egestas. Ultricies leo integer in malesuada nunc vel risus commodo. Sapien nec sagittis aliquam male bibendum arcu vitae. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Fringilla est ullamcorper eget nulla facilisi nul.
+      </p>
+      <div class="call-center">
+        <i class="fas fa-headset"></i> 
+        CALL CENTER: +1234 5678 901
+      </div>
+    </div>
+  </section>
+
+  
+<div class="car-gallery">
+    
+    <!-- Car 1 -->
+    <div class="car-card">
+      <img src="{% static 'image/priya1.png' %}" alt="Car 1">
+      <div class="car-info">
+        <h3>4x4</h3>
+        <h2>from $180 / Per hour</h2>
+        <p>Lorem ipsum dolor sit amet,<br> consectetur adipiscing elit.</p>
+      </div>
+    </div>
+    
+
+    <!-- Car 2 -->
+    <div class="car-card">
+      <img src="{% static 'image/priya2.png' %}" alt="Car 2">
+      <div class="car-info">
+        <h3>Sports Car</h3>
+        <h2>from $180 / Per hour</h2>
+        <p>Lorem ipsum dolor sit amet,<br> consectetur adipiscing elit.</p>
+      </div>
+    </div>
+
+    <!-- Car 3 -->
+    <div class="car-card">
+      <img src="{% static 'image/priya3.png' %}" alt="Car 3">
+      <div class="car-info">
+        <h3>Limusine</h3>
+        <h2>from $180 / Per hour</h2>
+        <p>Lorem ipsum dolor sit amet,<br> consectetur adipiscing elit.</p>
+      </div>
+    </div>
+    </div>
+<!-- car4 -->
+    <div class="car-gallery">
+    <div class="car-card">
+      <img src="{% static 'image/priya.png' %}" alt="Car 3">
+      <div class="car-info">
+        <h3>Limusine</h3>
+        <h2>from $180 / Per hour</h2>
+        <p>Lorem ipsum dolor sit amet,<br> consectetur adipiscing elit.</p>
+      </div>
+    </div>
+
+    <!-- Car 5 -->
+    <div class="car-card">
+      <img src="{% static 'image/priya5.png' %}" alt="Car 3">
+      <div class="car-info">
+        <h3>Limusine</h3>
+        <h2>from $180 / Per hour</h2>
+        <p>Lorem ipsum dolor sit amet,<br> consectetur adipiscing elit.</p>
+      </div>
+    </div>
+
+    <!-- Car 6 -->
+    <div class="car-card">
+      <img src="{% static 'image/priya6.png' %}" alt="Car 3">
+      <div class="car-info">
+        <h3>Limusine</h3>
+        <h2>from $180 / Per hour</h2>
+        <p>Lorem ipsum dolor sit amet,<br> consectetur adipiscing elit.</p>
+      </div>
+      </div>
+      </div>
+
+
+<!-- Hero Section -->
+  <section class="hero2">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>Ride To Destinations <br> With Maximum Comfort</h1>
+      <p class="subtitle">FINEST TRANSPORT</p>
+
+      <div class="features">
+        <div class="feature">
+          <h3>No Delays</h3>
+          <p>Tortor condimentum lacinia quis vel eros donec <br> odio. Feugiat fermentum in posuere urna.faucibus <br>turpis in eun mi bibendum.</p>
+        </div>
+        <div class="feature">
+          <h3>High Quality</h3>
+          <p>Tortor condimentum lacinia quis vel eros donec <br> odio. Feugiat fermentum in posuere urna.faucibus <br>turpis in eun mi bibendum.</p>
+        </div>
+        <div class="feature">
+          <h3>Premium Support</h3>
+          <p>Tortor condimentum lacinia quis vel eros donec <br> odio. Feugiat fermentum in posuere urna. Faucibus <br> turpis in eun mi bibendum.</p>
+        </div>
+        <div class="feature">
+          <h3>A Diverse Selection</h3>
+          <p>Tortor condimentum lacinia quis vel eros donec <br> odio. Feugiat fermentum in posuere urna.faucibus <br>turpis in eun mi bibendum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- image and video section -->
+   <section class="hero1">
+    <!-- Background Image -->
+    <img src="{% static 'image/drive1.png' %}" alt="Background">
+
+    <!-- Hidden Checkbox -->
+    <input type="checkbox" id="play-toggle">
+
+    <!-- Circle Button (Open Video) -->
+    <label for="play-toggle" class="circle-btn">VIDEO</label>
+
+    <!-- Video Wrapper -->
+    <div class="video-wrapper">
+      <!-- Close Button -->
+      <label for="play-toggle" class="close-btn">&times;</label>
+
+      <!-- Vimeo Video -->
+      <iframe src="{% static 'video/video.mp4' %}"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section class="section1">
+    <!-- Left Content -->
+    <div class="content">
+      <h1>We Care Of Your Safety<br><span>And Convenience</span></h1>
+      <div class="sub">Premium Drivers</div>
+      <p>
+        Facilisi cras fermentum odio eu feugiat. In fermentum et sollicitudin ac 
+        orci accumsan sit amet nulla facilisi morbi tempus iaculis urna id. 
+        Aenean euismod elementum nisi quis eleifend quam adipiscing vitae dipiscing.
+      </p>
+      <a href="{% url 'fleet_standard' %}" class="btn">+ BOOK NOW</a>
+    </div>
+
+    <!-- Right Images -->
+    <div class="images">
+      <img src="{% static 'image/h1-img1.jpg' %}" alt="Car Key">
+      <img src="{% static 'image/h1-img2.jpg' %}" alt="Car Interior">
+    </div>
+  </section>
+
+
+  <section class="hero3">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>Do You Need To Rent A Car?<br>See Our Offers</h1>
+      <a href="#" class="btn">+ VIEW MORE</a>
+    </div>
+  </section>
+
+
+<section class="chauffeurs">
+    <div class="container">
+      <h2>Our Professional Chauffeurs</h2>
+      <p class="subtitle">MEET OUR TEAM</p>
+      <!-- <h2>Our Professional Chauffeurs</h2> -->
+
+      <div class="team">
+        <!-- Member 1 -->
+        <div class="member">
+          <img src="{% static 'image/marco1.png' %}" alt="Marco">
+          <h3>Marco Watkivi</h3>
+          <p><i class="fa fa-phone"></i> +1234 5678 901</p>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="member">
+          <img src="{% static 'image/marily1.png' %}" alt="Marily">
+          <h3>Marily Sulli</h3>
+          <p><i class="fa fa-phone"></i> +2345 6789 012</p>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="member">
+          <img src="{% static 'image/zakary1.png' %}" alt="Zakary">
+          <h3>Zakary Tapun</h3>
+          <p><i class="fa fa-phone"></i> +3456 7890 123</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- left and right section -->
+
+  <div class="container1">
+    <!-- Left Images -->
+    <img src="{% static 'image/h1-img6.jpg' %}" alt="woman on phone">
+    <img src="{% static 'image/h1-img7.jpg' %}" alt="rolls royce">
+
+    <!-- Right Content -->
+    <div class="content1">
+      <h1>Premium Cars Rental</h1>
+      <h3>ONLY THE BEST</h3>
+      <p>
+        Praesent elementum facilisis leo vel fringilla est. Vestibulum lectus a
+        urise ultricies eros in cursus turpis ut.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          21+ 
+          <span>Years of experience</span>
+        </div>
+        <div class="stat">
+          157k
+          <span>Satisfied clients</span>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+
+<!-- star -->
+
+<div class="testimonial-section">
+    <h2>We strive to meet the needs<br>of our clients and we value their<br>opinions about our work</h2>
+
+    <div class="slider">
+      <div class="slide-track">
+        
+        <div class="testimonial">
+          <h3>Best Price Assured</h3>
+          <div class="stars">★★★☆☆</div>
+          <p>Pretium fusce id velit ut consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus.</p>
+          <div class="author">Madison Edwar, New York</div>
+        </div>
+
+        <div class="testimonial">
+          <h3>Clean & Comfortable</h3>
+          <div class="stars">★★★★★</div>
+          <p>Habitant morbi tristique senectus et duis venenatis tellus in metus vulputate at augue interdum velit.</p>
+          <div class="author">Gloria Foles, Chicago</div>
+        </div>
+
+        <div class="testimonial">
+          <h3>Smooth Car Transport</h3>
+          <div class="stars">★★★★☆</div>
+          <p>In hac habitasse platea dictumst vestibulum rhoncus est pellentesque. Augue lacus imperdiet dui accumsan sit.</p>
+          <div class="author">Eloin Malone, Auburn</div>
+        </div>
+
+         <!-- Duplicate slides for infinite effect  -->
+        <div class="testimonial">
+          <h3>Best Price Assured</h3>
+          <div class="stars">★★★☆☆</div>
+          <p>Pretium fusce id velit ut consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus.</p>
+          <div class="author">Madison Edwar, New York</div>
+        </div>
+
+        <div class="testimonial">
+          <h3>Clean & Comfortable</h3>
+          <div class="stars">★★★★★</div>
+          <p>Habitant morbi tristique senectus et duis venenatis tellus in metus vulputate at augue interdum velit.</p>
+          <div class="author">Gloria Foles, Chicago</div>
+        </div>
+
+        <div class="testimonial">
+          <h3>Smooth Car Transport</h3>
+          <div class="stars">★★★★☆</div>
+          <p>In hac habitasse platea dictumst vestibulum rhoncus est pellentesque. Augue lacus imperdiet dui accumsan sit.</p>
+          <div class="author">Eloin Malone, Auburn</div>
+        </div>
+
+      </div>
+    </div>
+  </div> 
+
+  <!--Adult image -->
+ <section class="adult">
+    <div class="adult-content">
+    </div>
+  </section>
+
+  <!--card image  -->
+<section class="pricing-section">
+    <div class="container">
+      <h2>A High Variety Of Options</h2>
+      <p class="subheading">BEST POSSIBILITIES</p>
+
+      <div class="pricing-box">
+
+        <!-- Premium -->
+        <div class="pricing-item">
+          <div class="car-img">
+            <img src="{% static 'image/h1-img9.png' %}" alt="Premium Car">
+          </div>
+          <div class="price-content">
+            <h3>Premium</h3>
+            <p class="price">from <span>$40</span>/h</p>
+            <ul>
+              <li>✔ Leo urna molestie at elem</li>
+              <li>✔ Quisque non tellu si</li>
+              <li>✔ Pretium lectus quam id li</li>
+            </ul>
+          </div>
+          <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ BOOK NOW</a>
+        </div>
+
+        <!-- Super -->
+        <div class="pricing-item">
+          <div class="car-img">
+            <img src="{% static 'image/h1-img10.png' %}" alt="Super Car">
+          </div>
+          <div class="price-content">
+            <h3>Super</h3>
+            <p class="price">from <span>$50</span>/h</p>
+            <ul>
+              <li>✔ Leo urna molestie at elem</li>
+              <li>✔ Quisque non tellu si</li>
+              <li>✔ Pretium lectus quam id li</li>
+            </ul>
+          </div>
+          <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ BOOK NOW</a>
+        </div>
+
+        <!-- Luxury -->
+        <div class="pricing-item">
+          <div class="car-img">
+            <img src="{% static 'image/h1-img11.png' %}" alt="Luxury Car">
+          </div>
+          <div class="price-content">
+            <h3>Luxury</h3>
+            <p class="price">from <span>$70</span>/h</p>
+            <ul>
+              <li>✔ Leo urna molestie at elem</li>
+              <li>✔ Quisque non tellu si</li>
+              <li>✔ Pretium lectus quam id li</li>
+            </ul>
+          </div>
+          <a href="{% url 'car_detail'  %}" class="btn btn-dark"> BOOK NOW</a>
+        </div>
+
+        <!-- Business -->
+        <div class="pricing-item">
+          <div class="car-img">
+            <img src="{% static 'image/h1-img12.png' %}" alt="Business Car">
+          </div>
+          <div class="price-content">
+            <h3>Business</h3>
+            <p class="price">from <span>$80</span>/h</p>
+            <ul>
+              <li>✔ Leo urna molestie at elem</li>
+              <li>✔ Quisque non tellu si</li>
+              <li>✔ Pretium lectus quam id li</li>
+            </ul>
+          </div>
+          <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ BOOK NOW</a>
+          
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+<!-- rentel section -->
+<section class="rentel1">
+    <div class="lay">
+      <div class="rentel1-text">
+        <h1>Get 15% Off Your Rental!<br>Choose Your Model</h1>
+      </div>
+      </div>
+  </section>
+
+
+<!-- footer section  -->
+<footer class="footer">
+  <!-- ===== Top Info Section ===== -->
+  <div class="top-footer">
+    <div class="info-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <!-- Location clickable -->
+      <p>
+        <a href="https://www.google.com/maps?q=11+Rue+de+la+Mutualité,+92400+Paris" target="_blank" class="location-link">
+          11 Rue de la Mutualité,<br>92400 Paris
+        </a>
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-solid fa-headset"></i>
+      <!-- Phone clickable -->
+      <p>
+        <a href="tel:+33123456789" class="phone-link">Phone: (012) 345 6789 0123</a>
+        Email: luxe@example.com
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-regular fa-clock"></i>
+      <p>Mon-Sat 09:00–23:00;<br>Sunday is closed.</p>
+    </div>
+  </div>
+
+  <!-- ===== Middle Section ===== -->
+<div class="middle-footer">
+  <div class="footer-col">
+    <h3>LUXEDRIVE</h3>
+    <p>
+      Justo odio dignissimos ducimus qui blanditiis voluptatum <br> deleniti
+      corrupti quos dolores et quas molestias sint.
+    </p>
+    <p class="call">
+      CALL CENTER: 
+      <a href="tel:+3972563829" class="phone-link">+397 256 38 29</a>
+    </p>
+  </div>
+
+  <div class="footer-col">
+    <h3>Quick links</h3>
+    <ul class="quick-links">
+      <li><a href="#">How we work</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h3>Our Services</h3>
+    <ul>
+      <li><a href="#">Corporate Travels</a></li>
+      <li><a href="#">Special Events</a></li>
+      <li><a href="#">Airport Transport</a></li>
+      <li><a href="#">Wedding Limousine</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== Bottom Section ===== -->
+<div class="bottom-footer">
+  <p style="margin-right:10px; font-size:17px;">© 2023 Qode Interactive, All Rights Reserved</p>
+</div>
+</footer>
+
+
+
+
+
+
+{% endblock  %}  

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+ <!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+{% endblock %}
+{% block content %}
+
+<section class="checkout">
+  <div class="create-account">
+    <h2>Create Account</h2>
+    <button onclick="window.location.href='https://account.envato.com/google/authenticate'">
+      Continue with Google
+    </button>
+    <button onclick="window.location.href='https://account.envato.com/apple/authenticate'">
+      Continue with Apple
+    </button>
+    <button onclick="window.location.href='https://account.envato.com/facebook/authenticate'">
+      Continue with Facebook
+    </button>
+    <button onclick="window.location.href='https://account.envato.com/signup'">
+      Continue with Email
+    </button>
+  </div>
+
+  <div class="order-summary">
+    <h3>Order Summary</h3>
+    <p>LuxeDrive - Limousine and Car Rental Theme</p>
+    <p>Total: <strong>US$79.00</strong></p>
+    <a href="https://themeforest.net/checkout/from_item/XXXXX" class="btn">Secure Checkout</a>
+  </div>
+</section>
+
+
+
+{% endblock %}

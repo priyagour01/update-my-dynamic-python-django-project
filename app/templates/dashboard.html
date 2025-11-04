@@ -1,0 +1,17 @@
+<h2>All Car Requests</h2>
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Location</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Drop Off</th>
+  </tr>
+  {% for req in requests %}
+  <tr>
+    <td>{{ req.location }}</td>
+    <td>{{ req.date }}</td>
+    <td>{{ req.time }}</td>
+    <td>{{ req.drop_off }}</td>
+  </tr>
+  {% endfor %}
+</table>

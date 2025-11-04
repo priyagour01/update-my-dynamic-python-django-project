@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+  <h2>All Car Rental Users</h2>
+  <table border="1">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Contact</th>
+      <th>Image</th>
+      <th>Document</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.contact }}</td>
+      <td><img src="{{ u.image.url }}" width="60"></td>
+      <td><a href="{{ u.document.url }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

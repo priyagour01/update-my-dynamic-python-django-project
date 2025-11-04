@@ -1,0 +1,406 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+ <!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+{% endblock %}
+{% block content %}
+
+<!-- <h1>Hello</h1> -->
+<!-- ===== Loader (full-screen) ===== -->
+  <div class="loader-wrap" id="loader">
+    <div class="loader-inner">
+
+      <!-- Centered car logo (shows on 100%) -->
+      <div class="logo-wrap" id="logoWrap" aria-hidden="true">
+        <div class="car-logo" aria-hidden="true">
+          <!-- Simple car-line SVG (you can replace with your real logo) -->
+          <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e6e6e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 90 C140 40, 220 40, 300 68 C380 96, 460 96, 570 60" />
+            <path d="M130 92 C140 112, 160 118, 190 118 C220 118, 240 112, 260 92" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- bottom progress + percent -->
+      <div style="position:relative;">
+        <div class="progress-bar-container" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-meta" id="progressPercent">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Page content (hidden until loader completes) ===== -->
+  <main class="page-content" id="pageContent" role="main" aria-hidden="true">
+    <div class="hero">
+      
+      <div style="text-align:right;">
+        <!-- <a href="#" class="cta">PURCHASE</a> -->
+      </div> 
+    </div>
+    <!-- Add rest of the real site here -->
+  </main>
+
+  <script>
+    // ===== Progress animation logic =====
+    (function () {
+      const fill = document.getElementById('progressFill');
+      const percentEl = document.getElementById('progressPercent');
+      const logoWrap = document.getElementById('logoWrap');
+      const loader = document.getElementById('loader');
+      const page = document.getElementById('pageContent');
+
+      let percent = 0;
+
+      // Example simulated progression: increments variable amounts to feel natural
+      function step() {
+        // variable speed: fast at start, slower near end
+        if (percent < 60) percent += Math.random() * 6 + 4;      // 4-10 per tick
+        else if (percent < 90) percent += Math.random() * 3 + 1; // 1-4 per tick
+        else percent += Math.random() * 1.4 + 0.2;               // 0.2-1.6 per tick
+
+        // clamp
+        if (percent > 100) percent = 100;
+        updateUi(Math.round(percent));
+        if (percent < 100) {
+          // shorter/longer tick to vary realism
+          const nextTick = Math.random() * 120 + 80;
+          setTimeout(step, nextTick);
+        } else {
+          // when reaches 100
+          onComplete();
+        }
+      }
+
+      function updateUi(n) {
+        percentEl.textContent = n + '%';
+        fill.style.width = n + '%';
+      }
+
+      function onComplete() {
+        // show logo
+        logoWrap.classList.add('show');
+
+        // small delay so user sees logo
+        setTimeout(() => {
+          // slide loader up and fade out
+          loader.classList.add('hidden');
+
+          // reveal page content
+          page.classList.add('visible');
+          page.setAttribute('aria-hidden', 'false');
+
+          // OPTIONAL: redirect to another page after short delay
+          // setTimeout(() => { window.location.href = "/next-page.html"; }, 1100);
+
+          // remove loader from DOM after transition to free memory
+          setTimeout(() => {
+            try { loader.parentNode && loader.parentNode.removeChild(loader); } catch(e) {}
+          }, 1200);
+        }, 900); // show logo for 900ms before hiding loader
+      }
+
+      // start animation after small initial delay
+      setTimeout(step, 350);
+    })();
+  </script>  
+
+<div class="container">
+    <!-- Left Card -->
+    <div class="card side-card">
+      <div class="card-img">
+        <img src="{% static 'image/premium_img1.png'%}" alt="Premium Vehicles">
+      </div>
+      <!-- <h2>Premium Vehicles</h2>
+      <p>SIDE DEMO</p> -->
+    </div>
+
+    <!-- Center Card -->
+    <div class="card center-card">
+      <div class="card-img">
+        <img src="{% static 'image/main_home1.png' %}" alt="Main Home">
+      </div>
+      <!-- <h2>Main Home</h2>
+      <P>SITE DEMO</P> -->
+    </div>
+
+    <!-- Right Card -->
+    <div class="card side-card">
+      <div class="card-img">
+        <img src="{% static 'image/luxury_img1.png'%}" alt="Luxury Vehicles">
+      </div>
+    <!-- <h2>Luxury Home</h2>
+      <P>SITE DEMO</P> -->
+    </div>
+</div>
+
+<!-- BACKGROUND IMAGE  -->
+<div class="hero2">
+    </div>
+
+
+<!-- SWIPPER SECTION -->
+<!-- Heading Section -->
+  <div class="hero1">
+    <h1>Templates For Presenting Your<br>Fleet & Individual Vehicles</h1>
+    <p>VEHICLE SHOWCASE</p>
+  </div>
+
+  <!-- Swiper Section -->
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <!-- Slide 1 -->
+      <div class="swiper-slide">
+        <img src="{% static 'image/slice1.png' %}" alt="Vehicle 1">
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide">
+        <img src="{% static 'image/slice2.png' %}" alt="Vehicle 2">
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+        <img src="{% static 'image/slice3.png' %}" alt="Vehicle 3">
+      </div>
+    </div>
+
+    <!-- Pagination Dots -->
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    var swiper = new Swiper(".swiper", {
+      slidesPerView: 3,       // ek sath 3 image
+      spaceBetween: 30,
+      loop: true,             // infinite loop
+      autoplay: {
+        delay: 2000,          // har 2 sec me slide
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      breakpoints: {
+        0: { slidesPerView: 1 },      // Mobile
+        768: { slidesPerView: 2 },    // Tablet
+        1024: { slidesPerView: 3 }    // Desktop
+      }
+    });
+  </script>
+
+<!-- BIG IMAGES SECTION -->
+<section class="hero-section">
+    <!-- Left Text Content -->
+    <div class="hero-text">
+      <h1>A Stunning Look And Feel On All Devices</h1>
+      <p>Fully responsive and retina-ready, ensuring your website looks and behaves superbly regardless of the device type or the screen size it is being viewed on.</p>
+    </div>
+
+    <!-- Right Overlay Boxes -->
+    <div class="overlay-boxes">
+      <!-- Large Image -->
+      <div class="box large">
+        <img src="{% static 'image/priya6.png' %}" alt="Car">
+      </div>
+
+      <!-- Two Small Images Below -->
+      <div class="small-boxes">
+        <div class="box small">
+          <img src="{% static 'image/fleetcar3.png' %}" alt="Small Car">
+        </div>
+        <div class="box small">
+          <img src="{% static 'image/all_img.png' %}" alt="Interior">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- company blog  -->
+ <section class="blog-section">
+    <!-- Left Blogs -->
+    <div class="blog-left">
+      <div class="blog-card">
+        <img src="{% static 'image/company2.png' %}" alt="blog image">
+        <div class="blog-content">
+          <h3>What Are The Benefits Of Hiring A Private Driver And Travelling</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel nisi at nisl blandit semper.</p>
+
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="{% static 'image/company4.png' %}" alt="blog image">
+        <div class="blog-content">
+          <h3>Leather Car Equipment And Interior That Make Driving Nice</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel nisi at nisl blandit semper.</p>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Content -->
+    <div class="blog-right">
+      <h2>Start Your Company Blog With Ease</h2>
+      <h4>LAUNCH YOUR BLOG</h4>
+      <p>
+        LuxeDrive is equipped with everything you may ever need to create a captivating blog for your business,
+        including a fantastic selection of diverse blog list as well as single post templates for all your stories.
+      </p>
+      <button>+ VIEW MORE</button>
+    </div>
+  </section>
+
+<!-- HEADING SECTION -->
+ <section class="features-section">
+    <div class="features-header">
+      <h2>It's Easy When LuxeDrive <br> Powers Your Website</h2>
+      <p>Great Features</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-box">
+        <h4>No Coding Needed</h4>
+        <p>We already did all the coding for you! Simply <br> import the demo & customize away.</p>
+      </div>
+
+      <div class="feature-box">
+        <h4>1-Click Import</h4>
+        <p>You can get the full LuxeDrive demo content <br> with just a single click of your mouse.</p>
+      </div>
+
+      <div class="feature-box">
+        <h4>Drag & Drop</h4>
+        <p>The theme is fully compatible with the user- <br> friendly Elementor Page Builder plugin.</p>
+      </div>
+
+      <div class="feature-box">
+        <h4>Customizability</h4>
+        <p>Designed to let you easily alter every single <br> aspect of your new website in no time.</p>
+      </div>
+
+      <div class="feature-box">
+        <h4>Help Center</h4>
+        <p>Browse Knowledge Base articles, the theme <br> user guide or reach out to our support.</p>
+      </div>
+
+      <div class="feature-box">
+        <h4>24/7 Support</h4>
+        <p>Our dedicated team is here to help you anytime you need assistance with LuxeDrive.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- CURCLE SLIDE 1   -->
+ <h2 style="color: white; font-size: 30px; font-family: verdana; font-weight: bold;">A Wide Array of Practical Prebuilt Pages</h2>
+
+  <!-- Swiper -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <!-- 10 Images (5 upar + 5 neeche) -->
+      <div class="swiper-slide"><img src="{% static 'image/fleet2.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/slice1.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/item3-3.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/small2.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/map1.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/swiper4.png' %}"></div>
+    </div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      slidesPerView: 5,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+        delay: 2000,
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        1024: {
+          slidesPerView: 5
+        },
+        768: {
+          slidesPerView: 3
+        },
+        480: {
+          slidesPerView: 2
+        },
+        320: {
+          slidesPerView: 1
+        }
+      }
+    });
+  </script> <br>
+
+<!--  -->
+<!-- CURCLE SLIDE 2   -->
+  <!-- Swiper -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <!-- 10 Images (5 upar + 5 neeche) -->
+     <div class="swiper-slide"><img src="{% static 'image/swiper4.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/map1.png' %}"></div>
+         <div class="swiper-slide"><img src="{% static 'image/small2.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/item3-3.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/slice1.png' %}"></div>
+      <div class="swiper-slide"><img src="{% static 'image/fleet2.png' %}"></div>
+    </div>
+  </div>
+
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      slidesPerView: 5,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+        delay: 2000,
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        1024: {
+          slidesPerView: 5
+        },
+        768: {
+          slidesPerView: 3
+        },
+        480: {
+          slidesPerView: 2
+        },
+        320: {
+          slidesPerView: 1
+        }
+      }
+    });
+  </script>
+
+<!-- neeche image section -->
+ <!-- Hero Section with Background -->
+  <section class="hero">
+    <div class="content">
+      <h1>Turn Your Journey to Success<br>Into a Joyride</h1>
+      <h2>THIS IS LUXEDRIVE</h2>
+      <!-- <a href="#" class="btn">+ PURCHASE THEME</a> -->
+    <a href="https://themeforest.net/checkout/from_item/XXXXX" target="_blank" class="btn">
+  + PURCHASE THEME
+</a>
+    </div>
+  </section>
+
+{% endblock %}

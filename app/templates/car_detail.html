@@ -1,0 +1,360 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/car_detail.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+{% endblock %}
+{% block content %}
+    <!-- <h1>Car Details Page</h1> -->
+    <!-- <p>You clicked on car with ID: {{ car_id }}</p> -->
+
+<div class="car-detail-container">
+    
+    <!-- Left Side: Car Images -->
+    <div class="car-images">
+      <img src="{% static 'image/rolls1.png' %}" alt="Rolls Royce Ghost" class="main-img">
+      <div class="gallery">
+        <img src="{% static 'image/rolls2.png' %}" alt="Car 1">
+        <img src="{% static 'image/rolls3.png' %}" alt="Car 2">
+        <img src="{% static 'image/rolls4.png' %}" alt="Car 3">
+      </div>
+    </div>
+
+    <!-- Right Side: Car Info -->
+    <div class="car-info">
+      <p class="breadcrumb">Home / Limusine / Rolls Royce Ghost 12</p>
+      
+      <!-- Car outline above title -->
+      <img src="{% static 'image/rolls_out.1png.png' %}" alt="Car Outline" class="car-outline">
+
+      <h2>Rolls Royce Ghost 12</h2>
+      <div class="rating">★★★★☆</div>
+
+      <div class="features">
+        <span>4 Persons</span>
+        <span>Automatic</span> 
+        <span>Black Leather Interior</span>
+        <span>LED</span>
+        <span>Lux</span>
+        <span>Wi-Fi</span>
+      </div>
+
+      <h3>Extras</h3>
+      <p>
+        Leather Seats, LED Lighting, Audio system, rain <br> sensors, 
+        air conditioning, panoramic roof...
+      </p>
+
+<!-- form section -->
+ <div class="container mt-5">
+    <h2>Rolls Royce Ghost</h2>
+    <p>$120 / per hour</p>
+    <p>$180 / per day</p>
+
+    <!-- Success Message -->
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="alert alert-success">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Button -->
+    <button type="button" class="btn_btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal">
+      + BOOK LIMOUSINE
+    </button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark text-white p-4">
+      <div class="modal-header">
+        <h5 class="modal-title">Book Your Limousine</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal">
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form method="post">
+          {% csrf_token %}
+          
+          <div class="row mb-3">
+            <div class="col">
+              <label>Name</label>
+              <input type="text" name="name" class="form-control">
+            </div>
+            <div class="col">
+              <label>Email</label>
+              <input type="email" name="email" class="form-control">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <label>Phone</label>
+              <input type="text" name="phone" class="form-control">
+            </div>
+            <div class="col">
+              <label>Trip Type</label>
+              <select name="trip_type" class="form-control">
+                <option value="hourly">Per Hour</option>
+                <option value="daily">Per Day</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <label>Limousine</label>
+              <input type="text" name="limousine" class="form-control" value="Rolls Royce Ghost 12" readonly>
+            </div>
+            <div class="col">
+              <label>No. of Passengers</label>
+              <input type="number" name="passengers" class="form-control">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <label>Select Date</label>
+              <input type="date" name="date" class="form-control">
+            </div>
+            <div class="col">
+              <label>Select Time</label>
+              <input type="time" name="time" class="form-control">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label>Special Request</label>
+            <textarea name="special_request" class="form-control"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success">+ BOOK NOW</button>
+        
+
+        </form>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+    
+  </div>
+  
+
+
+<!-- contant section -->
+<div class="container">
+    <!-- Rolls Royce Overview -->
+    <h2>Rolls Royce Overview</h2>
+    <p>
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo 
+      laborum <br> consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum  dolore eu fugiat nulla est <br> pariatur. 
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id.
+    </p>
+    <p>
+      Sagittis molestie magnis etiam nullam tincidunt hendrerit enim ultricies phasellus, <br> laoreet nascetur ornare torquent ultrices sapien sodales volutpat duis, <br> accumsan ridiculus magna dictum cras gravida leo mus ex. 
+      Aenean dictum commodo iaculis fusce arcu, <br> potenti aliquet venenatis leo nulla cras, velit pharetra quam.
+    </p>
+    <p>
+      Nostra augue ac tempus odio laoreet taciti parturient gravida rutrum sociis <br> habitant mollis tempor, quis aque nibh nam himenaeos massa turpis nisi mus cursus semper vehicula ridiculus.
+    </p>
+
+    <!-- Services Offered -->
+    <div class="services">
+      <h2>Service Offered In This Vehicle</h2>
+      <p>
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco <br> laboris nisi ut aliquip ex ea commodo 
+        laborum consequat. Duis aute irure dolor in reprehenderit in <br> voluptate velit esse cillum dolore eu fugiat nulla est pariatur. 
+        Excepteur sint occaecat cupidatat non <br> proident, sunt in culpa qui officia deserunt mollit anim id.
+      </p>
+
+      <div class="service-list">
+        <div class="service-item"><span>✔</span> Luxury Limousine Selection</div>
+        <div class="service-item"><span>✔</span> Luxury Limousine Selection</div>
+
+        <div class="service-item"><span>✔</span> High Safety and Nurity</div>
+        <div class="service-item"><span>✔</span> High Safety and Nurity</div>
+
+        <div class="service-item"><span>✔</span> Fixed Price & Bonus System</div>
+        <div class="service-item"><span>✔</span> Fixed Price & Bonus System</div>
+
+        <div class="service-item"><span>✔</span> 100% Luxurious Fleet</div>
+        <div class="service-item"><span>✔</span> 100% Luxurious Fleet</div>
+
+        <div class="service-item"><span>✔</span> Clean, Polite & Knowledgeable</div>
+        <div class="service-item"><span>✔</span> Clean, Polite & Knowledgeable</div>
+      </div>
+    </div>
+
+    <p>
+      Nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo, cum quis laoreet luctus penatibus ligula <br> auctor, consequat. 
+      Duis aute irure dolor in reprehenderit etiam sollicitudin est nisl purus.
+    </p>
+  </div> 
+
+<!-- image section -->
+<div class="image-container">
+    <img src="{% static 'image/drive1.png' %}" alt="Car Driver Image">
+  </div> 
+
+<!-- admin add section -->
+<div class="comments-container">
+    <h2>1 Comment</h2>
+
+    <!-- First Comment -->
+    <div class="comment">
+      <img src="{% static 'image/zakary1.png' %}" alt="Logan Proctory">
+      <div class="comment-content">
+        <div class="stars">★★★★★</div>
+        <div class="comment-name">Logan Proctory</div>
+        <div class="comment-text">Lorem ipsum dolore amet sit in dolor vivid.</div>
+      </div>
+    </div>
+
+    <!-- Container where new comments will appear -->
+    <div id="extra-comments"></div>
+
+<!-- Reply Form -->
+<div class="reply-form">
+  <h3>Leave a Reply</h3>
+  <p>Your email address will not be published. Required fields are marked *</p>
+
+  <textarea id="commentText" placeholder="Your Comment *"></textarea>
+  <input type="text" id="commentName" placeholder="Your Name *">
+  <input type="email" id="commentEmail" placeholder="Your Email *">
+  <input type="text" id="commentWebsite" placeholder="Website">
+
+  <label>
+    <input type="checkbox"> Save my name, email, and website in this browser for the next time I comment.
+  </label>
+
+  <br>
+  <!-- <button onclick="addComment()">+ POST COMMENT</button> -->
+   <a href="{% url 'comment_page' %}" class="btn" style="border: 1px solid black; font-size: 15px;">Post Comments</a>
+</div>
+
+<script>
+  function addComment() {
+    let container = document.getElementById("extra-comments");
+
+    // User ke input values pick karna
+    let name = document.getElementById("commentName").value;
+    let text = document.getElementById("commentText").value;
+    let email = document.getElementById("commentEmail").value;
+    let website = document.getElementById("commentWebsite").value;
+
+    // Agar fields empty hain toh kuch na add ho
+    if (!name || !text) {
+      alert("Please enter your name and comment!");
+      return;
+    }
+
+    //  Naya comment banana
+    let newComment = `
+      <div class="comment">
+        <img src="{% static 'image/default_user.png' %}" alt="${name}">
+        <div class="comment-content">
+          <div class="stars">★★★★☆</div>
+          <div class="comment-name">${name}</div>
+          <div class="comment-text">${text}</div>
+          <div class="comment-email">${email}</div>
+          <div class="comment-website"><a href="${website}" target="_blank">${website}</a></div>
+        </div>
+      </div>
+    `;
+
+    //  Purane comments delete na ho isliye += use karein
+    container.innerHTML += newComment;
+
+    //  Form clear kar dena
+    document.getElementById("commentName").value = "";
+    document.getElementById("commentText").value = "";
+    document.getElementById("commentEmail").value = "";
+    document.getElementById("commentWebsite").value = "";
+  }
+</script> 
+
+
+<!-- footer section  -->
+<footer class="footer">
+  <!-- ===== Top Info Section ===== -->
+  <div class="top-footer">
+    <div class="info-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <!-- Location clickable -->
+      <p>
+        <a href="https://www.google.com/maps?q=11+Rue+de+la+Mutualité,+92400+Paris" target="_blank" class="location-link">
+          11 Rue de la Mutualité,<br>92400 Paris
+        </a>
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-solid fa-headset"></i>
+      <!-- Phone clickable -->
+      <p>
+        <a href="tel:+33123456789" class="phone-link">Phone: (012) 345 6789 0123</a>
+        Email: luxe@example.com
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-regular fa-clock"></i>
+      <p>Mon-Sat 09:00–23:00;<br>Sunday is closed.</p>
+    </div>
+  </div>
+
+  <!-- ===== Middle Section ===== -->
+<div class="middle-footer">
+  <div class="footer-col">
+    <h3>LUXEDRIVE</h3>
+    <p>
+      Justo odio dignissimos ducimus qui blanditiis voluptatum <br> deleniti
+      corrupti quos dolores et quas molestias sint.
+    </p>
+    <p class="call">
+      CALL CENTER: 
+      <a href="tel:+3972563829" class="phone-link">+397 256 38 29</a>
+    </p>
+  </div>
+
+  <div class="footer-col">
+    <h3>Quick links</h3>
+    <ul class="quick-links">
+      <li><a href="#">How we work</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h3>Our Services</h3>
+    <ul>
+      <li><a href="#">Corporate Travels</a></li>
+      <li><a href="#">Special Events</a></li>
+      <li><a href="#">Airport Transport</a></li>
+      <li><a href="#">Wedding Limousine</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== Bottom Section ===== -->
+<div class="bottom-footer">
+  <p style="margin-right:10px; font-size:17px;">© 2023 Qode Interactive, All Rights Reserved</p>
+</div>
+</footer>
+
+
+
+
+  
+
+
+
+{% endblock %}

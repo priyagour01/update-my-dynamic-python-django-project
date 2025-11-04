@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+{% endblock %}
+{% block content %}
+
+
+
+<!-- Hero Section -->
+  <section class="hero">
+    <!-- Contact Us button center -->
+    <!-- <a href="#contact" class="btn">Contact Us</a> -->
+
+    <!-- Left bottom text -->
+    <div class="text-section">
+      <h1>Ride To Destinations <br> With Maximum Comfort</h1>
+      <span>FINEST TRANSPORT</span>
+    </div>
+  </section>
+
+
+<!-- map section -->
+<div class="container">
+    <h2 class="section-title">Our Offices</h2>
+
+    <div class="offices">
+      <!-- Amsterdam -->
+      <div class="office">
+        <h3>Amsterdam</h3>
+        <p class="addr">Schoonboomstraat 109, Nederland</p>
+
+        <div class="meta">
+          <!-- phone link (click to call) -->
+          <a class="link" href="tel:+12345678901" title="Call Amsterdam office">
+            <!-- phone SVG icon -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12 1.05.38 2.07.78 3.03a2 2 0 0 1-.45 2.11L9.91 10.91a14 14 0 0 0 6 6l1.05-1.05a2 2 0 0 1 2.11-.45c.96.4 1.98.66 3.03.78A2 2 0 0 1 22 16.92z" fill="currentColor"/>
+            </svg>
+            +1 234 567 8901
+          </a>
+
+          <!-- location link (open google maps) -->
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query=Schoonboomstraat+109+Nederland" target="_blank" rel="noopener" title="Open Amsterdam on map">
+            <!-- map pin icon -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>
+            </svg>
+            Nederland
+          </a>
+        </div>
+      </div>
+
+      <!-- London -->
+      <div class="office">
+        <h3>London</h3>
+        <p class="addr">9 Stockwell Park Rd, United Kingdom</p>
+
+        <div class="meta">
+          <a class="link" href="tel:+23456789012" title="Call London office">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12 1.05.38 2.07.78 3.03a2 2 0 0 1-.45 2.11L9.91 10.91a14 14 0 0 0 6 6l1.05-1.05a2 2 0 0 1 2.11-.45c.96.4 1.98.66 3.03.78A2 2 0 0 1 22 16.92z" fill="currentColor"/>
+            </svg>
+            +234 5678 9012
+          </a>
+
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query=9+Stockwell+Park+Rd+United+Kingdom" target="_blank" rel="noopener" title="Open London on map">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>
+            </svg>
+            United Kingdom
+          </a>
+        </div>
+      </div>
+
+      <!-- Milan -->
+      <div class="office">
+        <h3>Milan</h3>
+        <p class="addr">Via Sebastiano Caboto 2, Italy</p>
+
+        <div class="meta">
+          <a class="link" href="tel:+34567890123" title="Call Milan office">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12 1.05.38 2.07.78 3.03a2 2 0 0 1-.45 2.11L9.91 10.91a14 14 0 0 0 6 6l1.05-1.05a2 2 0 0 1 2.11-.45c.96.4 1.98.66 3.03.78A2 2 0 0 1 22 16.92z" fill="currentColor"/>
+            </svg>
+            +34 56789 0123
+          </a>
+
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query=Via+Sebastiano+Caboto+2+Italy" target="_blank" rel="noopener" title="Open Milan on map">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>
+            </svg>
+            Italy
+          </a>
+        </div>
+      </div>
+
+      <!-- Barcelona -->
+      <div class="office">
+        <h3>Barcelona</h3>
+        <p class="addr">C. del Consell de Cent 549, Spain</p>
+
+        <div class="meta">
+          <a class="link" href="tel:+45678901234" title="Call Barcelona office">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12 1.05.38 2.07.78 3.03a2 2 0 0 1-.45 2.11L9.91 10.91a14 14 0 0 0 6 6l1.05-1.05a2 2 0 0 1 2.11-.45c.96.4 1.98.66 3.03.78A2 2 0 0 1 22 16.92z" fill="currentColor"/>
+            </svg>
+            +45 6789 01234
+          </a>
+
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query=C.+del+Consell+de+Cent+549+Spain" target="_blank" rel="noopener" title="Open Barcelona on map">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>
+            </svg>
+            Spain
+          </a>
+        </div>
+      </div>
+    </div> <!-- end offices -->
+
+    <!-- Embedded map (you can change the q= param to center somewhere else) -->
+    <div class="map-wrap" aria-hidden="false">
+      <iframe
+        src="https://www.google.com/maps?q=Amsterdam+Schoonboomstraat+109&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Map showing office location">
+      </iframe>
+    </div>
+
+  </div>
+
+  <script>
+    // Optional: Add click analytics or confirm on desktop if you want.
+    // Example: show a small console message when tel: is clicked.
+    document.querySelectorAll('a[href^="tel:"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        // On mobile this triggers phone app. On desktop it may open a handler.
+        console.log('Dial intent:', a.href);
+      });
+    });
+  </script> 
+
+<!-- left and right section -->
+<div class="container1">
+    <!-- Left Images -->
+    <img src="{% static 'image/h1-img6.jpg' %}" alt="woman on phone">
+    <img src="{% static 'image/h1-img7.jpg' %}" alt="rolls royce">
+
+
+<!-- Right Content -->
+    <div class="content1">
+      <h1>Premium Cars Rental</h1>
+      <h3>ONLY THE BEST</h3>
+      <p>
+        Praesent elementum facilisis leo vel fringilla est. Vestibulum lectus a
+        urise ultricies eros in cursus turpis ut.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          21+ 
+          <span>Years of experience</span>
+        </div>
+        <div class="stat">
+          157k
+          <span>Satisfied clients</span>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+
+<!-- footer section  -->
+<footer class="footer">
+  <!-- ===== Top Info Section ===== -->
+  <div class="top-footer">
+    <div class="info-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <!-- Location clickable -->
+      <p>
+        <a href="https://www.google.com/maps?q=11+Rue+de+la+Mutualité,+92400+Paris" target="_blank" class="location-link">
+          11 Rue de la Mutualité,<br>92400 Paris
+        </a>
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-solid fa-headset"></i>
+      <!-- Phone clickable -->
+      <p>
+        <a href="tel:+33123456789" class="phone-link">Phone: (012) 345 6789 0123</a>
+        Email: luxe@example.com
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-regular fa-clock"></i>
+      <p>Mon-Sat 09:00–23:00;<br>Sunday is closed.</p>
+    </div>
+  </div>
+
+  <!-- ===== Middle Section ===== -->
+<div class="middle-footer">
+  <div class="footer-col">
+    <h3>LUXEDRIVE</h3>
+    <p>
+      Justo odio dignissimos ducimus qui blanditiis voluptatum <br> deleniti
+      corrupti quos dolores et quas molestias sint.
+    </p>
+    <p class="call">
+      CALL CENTER: 
+      <a href="tel:+3972563829" class="phone-link" style="color: white;">+397 256 38 29</a>
+    </p>
+  </div>
+
+  <div class="footer-col">
+    <h3>Quick links</h3>
+    <ul class="quick-links">
+      <li><a href="#">How we work</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h3>Our Services</h3>
+    <ul>
+      <li><a href="#">Corporate Travels</a></li>
+      <li><a href="#">Special Events</a></li>
+      <li><a href="#">Airport Transport</a></li>
+      <li><a href="#">Wedding Limousine</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== Bottom Section ===== -->
+<div class="bottom-footer">
+  <p style="margin-right:10px; font-size:17px;">© 2023 Qode Interactive, All Rights Reserved</p>
+</div>
+</footer>
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,12 @@
+<!-- booking_list.html -->
+<h2>All Bookings</h2>
+
+<ul>
+  {% for booking in bookings %}
+    <li>
+      {{ booking.name }} - {{ booking.email }}
+      <!-- Yahan link add karo -->
+     <a href="{% url 'booking_card_view' booking.id %}" class="btn btn-primary">
+    </li>
+  {% endfor %}
+</ul>

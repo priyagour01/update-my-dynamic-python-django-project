@@ -1,0 +1,483 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/luxury.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+{% endblock %}
+{% block content %}
+
+<!-- <h1>Hello</h1> -->
+<div class="slider">
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+
+    <div class="content">
+        <p>LUXURY LIMOUSINE</p>
+      <h1>LUXEDRIVE</h1>
+    </div>
+  </div>
+
+<div class="container">
+      <!-- Left Section -->
+      <div class="left">
+        <h2>Do You Require A Car?<br>Get In Touch With Us</h2>
+        <h3>FINEST CAR RENTAL</h3>
+        <p>
+          Suspendisse in est ante in nibh mauris cursus mattis molestie laorei <br>
+          id donec ultrices tincidunt arcu non sodales neq.
+        </p>
+        <div class="contact-info">
+          <p>📞 Phone: (012) 345 6789 0123</p>
+          <p>✉️ Email: luxe@example.com</p>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="right">
+        <h3>Ride Details / Distance</h3>
+        <p>Complete the form below and we'll contact you as soon as possible</p>
+        <form method="post">
+          {% csrf_token %}
+          <select name="car" required>
+            <option value="">Select a car</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV</option>
+            <option value="luxury">Luxury</option>
+            <option value="bmw">BMW X2 M35i</option>
+            <option value="ferrari">Ferrari 364 GTB4 Daytona</option>
+            <option value="mercedes">Mercedes G Class</option>
+            <option value="porche">Porche Taycan</option>
+            <option value="rangerover">Range Rover</option>
+          </select>
+          <input type="text" name="pickup_location" placeholder="Pick up location" required>
+          <input type="date" name="pickup_date" required>
+          <input type="time" name="pickup_time" required>
+          <input type="text" name="drop_location" placeholder="Drop off location" required>
+          <input type="date" name="drop_date" required>
+          <input type="time" name="drop_time" required>
+          <a href="{% url 'booking' %}" type="submit" style="display: inline-block;
+  background-color: white;     /* White background */
+  color: orange;               /* Orange text */
+  padding: 12px 20px;          /* Bigger size */
+  font-size: 18px;             /* Larger font */
+  font-weight: bold;
+  border-radius: 8px;          /* Rounded corners */
+  text-decoration: none;       /* Remove underline */
+  border: 2px solid orange;    /* Orange border */
+  transition: all 0.3s ease; "> SEND</a>
+          <!-- <button type="submit" class="btn-send">+ Send</button> -->
+        </form>
+      </div>
+  </div>
+
+  <!-- Success Modal (Server-side) -->
+  {% if success %}
+  <div class="modal">
+    <div class="modal-content">
+      <h3>Thank You!</h3>
+      <p>Your booking request has been submitted successfully. We’ll contact you soon.</p>
+      <form method="get">
+        {% comment %} <button type="submit" class="btn btn-primary">OK</button> {% endcomment %}
+        <a href="{% url 'booking' %}">OK</a>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <!--6 Image Card  -->
+  <section class="car-grid">
+    <div class="grid-item"><img src="{% static 'image/item1.png' %}" alt="Car Image 1"></div>
+    <div class="grid-item"><img src="{% static 'image/item2.png' %}" alt="Car Image 2"></div>
+    <div class="grid-item"><img src="{% static 'image/item3-3.png' %}" alt="Car Image 3"></div>
+    <div class="grid-item"><img src="{% static 'image/item3.png' %}" alt="Car Image 4"></div>
+    <div class="grid-item"><img src="{% static 'image/item4.png' %}" alt="Car Image 5"></div>
+    <div class="grid-item"><img src="{% static 'image/item6.png' %}" alt="Car Image 6"></div>
+  </section>
+
+  <!-- % section0 -->
+   <section class="section">
+    <div class="text-content">
+      <h1>Get 15% Off Your Rental!<br>Choose Your Model</h1>
+      <p>ONLY THE BEST</p>
+      <p>
+        Amet tellus cras adipiscing enim eu turpis egestas pretium. Sed sed risus donec massa. Sit amet tellus cras adipiscing. 
+        Massa ultricies mi quis hendrerit dolor magna eget est lor.
+      </p>
+      <a href="{% url 'fleet_standard' %}" class="btn">+ VIEW MORE</a>
+    </div>
+
+    <div class="circle-wrapper">
+      <!-- Circle 1 -->
+      <div>
+        <div class="circle" data-percent="62">
+          <svg>
+            <circle cx="75" cy="75" r="70"></circle>
+            <circle class="progress" cx="75" cy="75" r="70"></circle>
+          </svg>
+          <div class="number">12%</div>
+        </div>
+        <p>Europe Based</p>
+      </div>
+
+      <!-- Circle 2 -->
+      <div>
+        <div class="circle" data-percent="32">
+          <svg>
+            <circle cx="75" cy="75" r="70"></circle>
+            <circle class="progress" cx="75" cy="75" r="70"></circle>
+          </svg>
+          <div class="number">12%</div>
+        </div>
+        <p>Western Area</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const circles = document.querySelectorAll(".circle");
+
+      circles.forEach(circle => {
+        const progress = circle.querySelector(".progress");
+        const number = circle.querySelector(".number");
+        const percent = parseInt(circle.getAttribute("data-percent"), 10);
+
+        const radius = 70;
+        const circumference = 2 * Math.PI * radius;
+
+        let current = 12; // start from 12%
+        let step = 1;
+
+        progress.style.strokeDasharray = circumference;
+
+        // Animate line
+        setTimeout(() => {
+          const offset = circumference - (percent / 100) * circumference;
+          progress.style.strokeDashoffset = offset;
+        }, 100);
+
+        // Animate number
+        const interval = setInterval(() => {
+          if (current >= percent) {
+            clearInterval(interval);
+          } else {
+            current += step;
+            number.textContent = current + "%";
+          }
+        }, 30);
+      });
+    });
+  </script>
+
+<!-- image or contant section -->
+ <div class="car-list">
+    <div class="car-item">
+      <div class="car-details">
+        <div class="car-title">Range Rover 7</div>
+        <p>Range Rover 7 Rolls Royce Overview Ut enim ad minim veniam, quis nostrud exercitation ullamco <br> laboris nisi ut aliquip ex ea commodo laborum consequat. Duis aute irure dolor in <br> reprehenderit in v</p>
+        <div class="price">$180 / per hour</div>
+        <a href="{% url 'porche' %}">Porche Carrera</a>
+        <a href="{% url 'bmw' %}">BMW X2 M35i</a>
+        <a href="{% url 'lamborghini' %}">Lamborghini Huracán</a>
+      </div>
+      <img src="{% static 'image/image_contant1.png' %}" alt="Range Rover">
+    </div>
+  </div>
+
+<!-- image with video section -->
+<section class="hero1">
+    <!-- Background Image -->
+    <img src="{% static 'image/girl1.png' %}" alt="Background">
+
+    <!-- Hidden Checkbox -->
+    <input type="checkbox" id="play-toggle">
+
+    <!-- Circle Button (Open Video) -->
+    <label for="play-toggle" class="circle-btn">VIDEO</label>
+
+    <!-- Video Wrapper -->
+    <div class="video-wrapper">
+      <!-- Close Button -->
+      <label for="play-toggle" class="close-btn">&times;</label>
+
+      <!-- Vimeo Video -->
+      <iframe src="{% static 'video/video.mp4' %}"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+<!-- heading section -->
+<section class="approach-section">
+  <div class="container">
+    <!-- Heading Row -->
+    <div class="heading-row">
+      <h2 class="section-title">Our Professional Approach</h2>
+      <p class="sub-title">MEET OUR TEAM</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <!-- Card 1 -->
+      <div class="card">
+        <h3>All-Round Accessible</h3>
+        <div class="stars">★★★★★</div>
+        <p>
+          Facilisi morbi tempus iaculis urna id volutpat lacus la do oret none imp ediet dui accumsan sit amet nulla facilisi sed morbi tempus ha.
+        </p>
+        <span class="author">Marcus Erickse, New York</span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <h3>Client Oriented</h3>
+        <div class="stars">★★★★★</div>
+        <p>
+          Dictum non consectetur a erat nam at lectus ur nadus odeno malesuada fames ac turpis egest as sed ten pus urnar e phai etra. Elit ut aliquam purus. Sit amet iame sitod amet nisl susc pit a.
+        </p>
+        <span class="author">Tiage Denel, Senlis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Team Section -->
+<section class="team-section">
+  <h2>Our Professional Team</h2>
+  <div class="team-container">
+    
+    <!-- Member 1 -->
+    <div class="team-member">
+      <img src="{% static 'image/marco1.png' %}" alt="Aysha Valenc">
+      <div class="info">
+        <h3>Aysha Valenc</h3>
+        <p>
+        <i class="fa-solid fa-headset"></i>
+          <a href="tel:+12345678901">+1234 5678 901</a>
+        </p>
+      </div>
+    </div>
+    
+    <!-- Member 2 -->
+    <div class="team-member">
+      <img src="{% static 'image/marily1.png' %}" alt="Cecil Robbin">
+      <div class="info">
+        <h3>Cecil Robbin</h3>
+        <p>
+        <i class="fa-solid fa-headset"></i>
+          <a href="tel:+23456789012">+2345 6789 012</a>
+        </p>
+      </div>
+    </div>
+    
+    <!-- Member 3 -->
+    <div class="team-member">
+      <img src="{% static 'image/zakary1.png' %}" alt="Mikey Moreno">
+      <div class="info">
+        <h3>Mikey Moreno</h3>
+        <p>
+        <i class="fa-solid fa-headset"></i>
+          <a href="tel:+34567898123">+3456 7898 123</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h2>Get 15% Off Your Rental!<br>Choose Your Model</h2>
+    <p>
+    <i class="fa-solid fa-headset"></i>
+      CALL CENTER: 
+      <a href="tel:+12345678901">+1234 5678 901</a>
+    </p>
+  </div>
+</section>
+
+<!-- Feq Section -->
+<section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <p class="subtext">LIST OF ANSWERS</p>
+
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-question">Do You Rent To International Visitors?</button>
+        <div class="faq-answer">
+          <p>Viverra accumsan in nisl scelerisque nisi. At risus viverra adipiscing at in tellus. Integer neq u aliquam vestibulum en <br> morbi blandit cursi us risus ultrices ataugue ut lectus arcu sed done.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Do You Have Insurance?</button>
+        <div class="faq-answer">
+          <p>Viverra accumsan in nisl scelerisque nisi. At risus viverra adipiscing at in tellus. Integer neq u aliquam vestibulum en <br> morbi blandit cursi us risus ultrices ataugue ut lectus arcu sed done.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">If I Rent A Vehicle Can I Choose The Chauffeur?</button>
+        <div class="faq-answer">
+          <p>Of course, you can request a preferred chauffeur while booking the vehicle.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Do Your Drivers Have Certificates?</button>
+        <div class="faq-answer">
+          <p>Viverra accumsan in nisl scelerisque nisi. At risus viverra adipiscing at in tellus. Integer neq u aliquam vestibulum en <br> morbi blandit cursi us risus ultrices ataugue ut lectus arcu sed done..</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How Old Do You Have To Be To Rent A Car?</button>
+        <div class="faq-answer">
+          <p>Viverra accumsan in nisl scelerisque nisi. At risus viverra adipiscing at in tellus. Integer neq u aliquam vestibulum en <br> morbi blandit cursi us risus ultrices ataugue ut lectus arcu sed done..</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+const faqs = document.querySelectorAll(".faq-item");
+
+faqs.forEach(faq => {
+  const question = faq.querySelector(".faq-question");
+  
+  question.addEventListener("click", () => {
+    // sabhi close karo
+    faqs.forEach(item => {
+      if (item !== faq) {
+        item.classList.remove("active");
+      }
+    });
+    // clicked toggle karo
+    faq.classList.toggle("active");
+  });
+});
+</script>
+
+<!-- Image Hover Section -->
+<section class="image-section">
+  <div class="image-container">
+    
+    <!-- Image 1 -->
+    <div class="image-box">
+      <img src="{% static 'image/item2.png' %}" alt="Car Interior">
+      <div class="overlay">
+        <h2>Smooth Rental</h2>
+        <p>Never vitea tempus quai <br> maqum pellentes qu nece orci <br> nulla pellen eaqued ai ignissim <br>enimoses am te.</p>
+      </div>
+    </div>
+
+    <!-- Image 2 -->
+    <div class="image-box">
+      <img src="{% static 'image/priya6.png' %}" alt="Sports Car">
+      <div class="overlay">
+        <h2>Smooth Transport</h2>
+        <p>Never vitea tempus quai <br> maqum pellentes qu nece orci <br> nulla pellen eaqued ai ignissim <br>enimoses am te.</p>
+      </div>
+    </div>
+
+    <!-- Image 3 -->
+    <div class="image-box">
+      <img src="{% static 'image/item3-3.png' %}" alt="Car Keys">
+      <div class="overlay">
+        <h2>Business Transport</h2>
+        <p>Never vitea tempus quai <br> maqum pellentes qu nece orci <br> nulla pellen eaqued ai ignissim <br>enimoses am te.</p>
+      </div>
+    </div>
+
+    <!-- Image 4 -->
+    <div class="image-box">
+      <img src="{% static 'image/rolls4.png' %}" alt="Driver">
+      <div class="overlay">
+        <h2>Best chauffeurs</h2>
+        <p>Never vitea tempus quai <br> maqum pellentes qu nece orci <br> nulla pellen eaqued ai ignissim <br>enimoses am te.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- footer section  -->
+<footer class="footer">
+  <!-- ===== Top Info Section ===== -->
+  <div class="top-footer">
+    <div class="info-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <!-- Location clickable -->
+      <p>
+        <a href="https://www.google.com/maps?q=11+Rue+de+la+Mutualité,+92400+Paris" target="_blank" class="location-link">
+          11 Rue de la Mutualité,<br>92400 Paris
+        </a>
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-solid fa-headset"></i>
+      <!-- Phone clickable -->
+      <p>
+        <a href="tel:+33123456789" class="phone-link">Phone: (012) 345 6789 0123</a>
+        Email: luxe@example.com
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-regular fa-clock"></i>
+      <p>Mon-Sat 09:00–23:00;<br>Sunday is closed.</p>
+    </div>
+  </div>
+
+  <!-- ===== Middle Section ===== -->
+<div class="middle-footer">
+  <div class="footer-col">
+    <h3>LUXEDRIVE</h3>
+    <p>
+      Justo odio dignissimos ducimus qui blanditiis voluptatum <br> deleniti
+      corrupti quos dolores et quas molestias sint.
+    </p>
+    <p class="call">
+      CALL CENTER: 
+      <a href="tel:+3972563829" class="phone-link">+397 256 38 29</a>
+    </p>
+  </div>
+
+  <div class="footer-col">
+    <h3>Quick links</h3>
+    <ul class="quick-links">
+      <li><a href="#">How we work</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h3>Our Services</h3>
+    <ul>
+      <li><a href="#">Corporate Travels</a></li>
+      <li><a href="#">Special Events</a></li>
+      <li><a href="#">Airport Transport</a></li>
+      <li><a href="#">Wedding Limousine</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== Bottom Section ===== -->
+<div class="bottom-footer">
+  <p style="margin-right:10px; font-size:17px;">© 2023 Qode Interactive, All Rights Reserved</p>
+</div>
+</footer>
+
+
+
+
+
+{% endblock %}

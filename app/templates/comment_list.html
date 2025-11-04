@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/comment_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1>All Comments</h1>
+
+<!--  Search Bar -->
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="q" placeholder="Search by name or comment..." value="{{ query|default:'' }}" style="padding:8px; width:250px;">
+  <button type="submit" style="padding:8px 15px;">Search</button>
+  <a href="{% url 'comment_list' %}" style="padding:8px 15px; background:#eee; text-decoration:none;">Reset</a>
+</form>
+
+<!-- Comments List -->
+{% for c in comments %}
+<div class="comment-card" style="border:1px solid #ddd; border-radius:10px; padding:15px; margin-bottom:10px; display:flex; gap:15px;">
+  <img src="{{ c.profile_image.url }}" alt="{{ c.name }}" width="70" height="70" style="border-radius:50%; object-fit:cover;">
+  
+  <div class="comment-details">
+    <div class="comment-name"><b>{{ c.name }}</b></div>
+    <div class="comment-email">{{ c.email }}</div>
+    <div class="comment-text">{{ c.comment }}</div>
+
+    {% if c.website %}
+    <div class="comment-website">
+      🌐 <a href="{{ c.website }}" target="_blank">{{ c.website }}</a>
+    </div>
+    {% endif %}
+    <div class="comment-date" style="font-size:13px; color:gray;">
+      Posted on {{ c.created_at|date:"d M Y, H:i" }}
+    </div>
+
+    <!--  Action Buttons -->
+    <div style="margin-top:10px;">
+      <a href="{% url 'comment_edit' c.id %}" style="padding:5px 10px; background:black; color:white; border-radius:5px; text-decoration:none;">Edit</a>
+      <a href="{% url 'comment_delete' c.id %}" onclick="return confirm('Are you sure you want to delete this comment?')" style="padding:5px 10px; background:black; color:white; border-radius:5px; text-decoration:none;">Delete</a>
+    </div>
+  </div>
+</div>
+{% empty %}
+<p>No comments found.</p>
+{% endfor %}
+{% endblock %}
+
+
+
+

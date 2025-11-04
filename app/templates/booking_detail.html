@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/detail.css' %}">
+{% endblock %}
+
+{% block content %}
+  <h1>All Bookings</h1>
+
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <p class="msg {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+{% endif %}
+
+  <!-- Search form -->
+  <form method="get" action="{% url 'booking_detail' %}">
+      <input type="text" name="q" placeholder="Search by location, date, time..." value="{{ query|default:'' }}">
+      <button type="submit">Search</button>
+      <a href="{% url 'booking_detail' %}" style="padding:5px 5px; border-radius: 3px;font-weight: bold; background: grey;
+      color: black;">Reset</a>
+  </form>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Location</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Drop Off Location</th>
+      <th>Actions</th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+      <td>{{ booking.id }}</td>
+      <td>{{ booking.location }}</td>
+      <td>{{ booking.date }}</td>
+      <td>{{ booking.time }}</td>
+      <td>{{ booking.drop_off }}</td>
+      <td>
+        <a href="{% url 'booking_edit1' booking.id %}">Edit</a>
+        <a href="{% url 'booking_delete1' booking.id %}" onclick="return confirm('Are you sure?');">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">No bookings found.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{% url 'home' %}" class="btn">+ Add New Booking</a>
+{% endblock %}
+

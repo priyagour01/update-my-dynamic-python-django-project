@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/info.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="{% static 'image/fleet2.png' %}" alt="Car" class="hero-img"> <!-- yaha apni car ki image path dalna -->
+    <div class="hero-text">
+      <h1>Fleet Standard</h1>
+    </div>
+
+    <!-- Right side buttons -->
+    <div class="right-buttons">
+      <button class="related">RELATED</button>
+      <button class="buy">BUY NOW</button>
+    </div>
+  </section> 
+
+
+<!-- card section 1-->
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h2>Browse Your Limousine</h2>
+      <div class="filters">
+        <select>
+          <option>Vehicle Type</option>
+          <option>4 * 4</option>
+          <option>Limousine</option>
+          <option>Sport</option>
+        </select>
+        <select>
+          <option>Vehicle Make</option>
+          <option>BMW</option>
+          <option>Ferrari</option>
+          <option>Ford</option>
+          <option>Mercedes</option>
+          <option>Porche</option>
+        </select>
+        <select>
+          <option>Vehicle Color</option>
+          <option>Black</option>
+          <option>Blue</option>
+          <option>Metalic</option>
+          <option>Red</option>
+          <option>White</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Card Section -->
+    <div class="card-container">
+      
+      <!-- Car 1 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar1.png' %}" alt="Rolls Royce">
+        <h3>Rolls Royce Ghost 12</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$120 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 2 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar2.png' %}" alt="Porsche">
+        <h3>Porsche Taycan Sport 6</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail' %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 3 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar3.png' %}" alt="Range Rover">
+        <h3>Range Rover Evoque 9</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 4 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar4.png' %}" alt="Ferrari">
+        <h3>Ferrari 365 GTB4 Daytona</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- card section 2 -->
+     <div class="card">
+        <img src="{% static 'image/fleetcar3.png' %}" alt="Rolls Royce">
+        <h3>Range Rover Evoque 9</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$120 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 2 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar4.png' %}" alt="Porsche">
+        <h3>Ferrari 365 GTB4 Daytona</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 3 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar1.png' %}" alt="Range Rover">
+        <h3>Rolls Royce Ghost 12</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 4 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar2.png' %}" alt="Ferrari">
+        <h3>Porsche Taycan Sport 6</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+      <!-- card section 3 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar2.png' %}" alt="Rolls Royce">
+        <h3>Porsche Taycan Sport 6</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$120 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 2 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar1.png' %}" alt="Porsche">
+        <h3>Rolls Royce Ghost 12</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 3 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar4.png' %}" alt="Range Rover">
+        <h3>Ferrari 365 GTB4 Daytona</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Car 4 -->
+      <div class="card">
+        <img src="{% static 'image/fleetcar3.png' %}" alt="Ferrari">
+        <h3>Range Rover Evoque 9</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, consectetur, adipiscing elit, sed</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="{% url 'car_detail'  %}" class="btn btn-dark">+ MORE DETAILS</a>
+      </div>
+
+
+    </div>
+  </div>
+
+<!-- footer section  -->
+<footer class="footer">
+  <!-- ===== Top Info Section ===== -->
+  <div class="top-footer">
+    <div class="info-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <!-- Location clickable -->
+      <p>
+        <a href="https://www.google.com/maps?q=11+Rue+de+la+Mutualité,+92400+Paris" target="_blank" class="location-link">
+          11 Rue de la Mutualité,<br>92400 Paris
+        </a>
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-solid fa-headset"></i>
+      <!-- Phone clickable -->
+      <p>
+        <a href="tel:+33123456789" class="phone-link">Phone: (012) 345 6789 0123</a>
+        Email: luxe@example.com
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-regular fa-clock"></i>
+      <p>Mon-Sat 09:00–23:00;<br>Sunday is closed.</p>
+    </div>
+  </div>
+
+  <!-- ===== Middle Section ===== -->
+<div class="middle-footer">
+  <div class="footer-col">
+    <h3>LUXEDRIVE</h3>
+    <p>
+      Justo odio dignissimos ducimus qui blanditiis voluptatum <br> deleniti
+      corrupti quos dolores et quas molestias sint.
+    </p>
+    <p class="call">
+      CALL CENTER: 
+      <a href="tel:+3972563829" class="phone-link">+397 256 38 29</a>
+    </p>
+  </div>
+
+  <div class="footer-col">
+    <h3>Quick links</h3>
+    <ul class="quick-links">
+      <li><a href="#">How we work</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h3>Our Services</h3>
+    <ul>
+      <li><a href="#">Corporate Travels</a></li>
+      <li><a href="#">Special Events</a></li>
+      <li><a href="#">Airport Transport</a></li>
+      <li><a href="#">Wedding Limousine</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== Bottom Section ===== -->
+<div class="bottom-footer">
+  <p style="margin-right:10px; font-size:17px;">© 2023 Qode Interactive, All Rights Reserved</p>
+</div>
+</footer>
+
+
+  
+
+
+{% endblock %}

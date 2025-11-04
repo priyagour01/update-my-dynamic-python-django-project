@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/comment_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1>All Comments</h1>
+
+{% for c in comments %}
+  <div class="comment-card">
+    <img src="{{ c.profile_image.url }}" alt="{{ c.name }}" width="50" height="50" style="border-radius:50%">
+    <div class="comment-details">
+      <div class="comment-name">{{ c.name }}</div>
+      <div class="comment-email">{{ c.email }}</div>
+      <div class="comment-text">{{ c.comment }}</div>
+      
+      {% if c.website %}
+      <div class="comment-website">
+        <a href="{{ c.website }}" target="_blank">{{ c.website }}</a>
+      </div>
+      {% endif %}
+      
+      <div class="comment-date">Posted on {{ c.created_at|date:"d M Y, H:i" }}</div>
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}

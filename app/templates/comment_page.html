@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="comments-container">
+  <h2>{{ comments.count }} Comments</h2>
+
+  <!-- Existing comments -->
+  {% for c in comments %}
+  <div class="comment">
+    <img src="{{ c.profile_image.url }}" alt="{{ c.name }}" width="50" height="50" style="border-radius:50%">
+    <div class="comment-content">
+      <div class="comment-name">{{ c.name }}</div>
+      <div class="comment-text">{{ c.comment }}</div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- Reply Form -->
+  <h3>Leave a Reply</h3>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="post-btn">+ POST COMMENT</button>
+  </form>
+</div>
+{% endblock %}
+
+
+
+{% comment %} <h2>{{ comments.count }} Comments</h2>
+
+<div id="comments-section">
+  {% for c in comments %}
+    <div class="comment">
+      <img src="{{ c.profile_image.url }}" alt="{{ c.name }}" width="50" height="50" style="border-radius:50%">
+      <div class="comment-content">
+        <div class="comment-name">{{ c.name }}</div>
+        <div class="comment-text">{{ c.comment }}</div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Reply Form -->
+<h3>Leave a Reply</h3>
+<form method="POST" enctype="multipart/form-data">  <!--  Image ke liye zaroori -->
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">+ POST COMMENT</button>
+</form> {% endcomment %}
+
+

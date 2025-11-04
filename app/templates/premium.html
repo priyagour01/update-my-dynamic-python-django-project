@@ -1,0 +1,531 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %} 
+<link rel="stylesheet" href="{% static 'css/premium.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+{% endblock %}
+{% block content %}
+
+<!-- <h1>Hello</h1> -->
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Cars - LuxeDrive</title>
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Swiper Container -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+
+      <!-- Slide 1 -->
+      <div class="swiper-slide">
+        <img src="{% static 'image/swiper1.png' %}" alt="Business Car">
+        <div class="content">
+          <h1>Business Cars</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <a href="#" class="btn">+ Discover</a>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide">
+        <img src="{% static 'image/swiper2.png' %}" alt="Luxury Car">
+        <div class="content">
+          <h1>Luxury Rides</h1>
+          <p>Experience the comfort of premium vehicles with LuxeDrive.</p>
+          <a href="#" class="btn">+ Discover</a>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+        <img src="{% static 'image/swiper3.png' %}" alt="Comfort Car">
+        <div class="content">
+          <h1>Comfort Travel</h1>
+          <p>Travel in style, luxury, and comfort with our services.</p>
+          <a href="#" class="btn">+ Discover</a>
+        </div>
+      </div>
+
+      <!-- slide 4 -->
+      <div class="swiper-slide">
+        <img src="{% static 'image/swiper4.png' %}" alt="Comfort Car">
+        <div class="content">
+          <h1>Comfort Travel</h1>
+          <p>Travel in style, luxury, and comfort with our services.</p>
+          <a href="#" class="btn">+ Discover</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Swiper Navigation -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+  </script>   
+  
+<!--image swiper section  -->
+<!-- Swiper -->
+  <div class="swiper car-swiper">
+    <div class="swiper-wrapper">
+      
+      <!-- Slide 1 -->
+      <div class="swiper-slide car-slide">
+        <img src="{% static 'image/fleetcar4.png' %}" alt="Range Rover" class="car-img">
+        <h3>Range Rover Evoque</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, elit sed, adipiscing</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="#" class="btn">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide car-slide">
+        <img src="{% static 'image/fleetcar3.png' %}" alt="Porsche" class="car-img">
+        <h3>Porsche Taycan Sport</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, elit sed, adipiscing</p>
+        <div class="price">$180 <span>/ Per hour</span></div>
+        <a href="#" class="btn">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide car-slide">
+        <img src="{% static 'image/fleetcar2.png' %}" alt="Rolls Royce" class="car-img">
+        <h3>Rolls Royce Ghost 3</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, elit sed, adipiscing</p>
+        <div class="price">$120 <span>/ Per hour</span></div>
+        <a href="#" class="btn">+ MORE DETAILS</a>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="swiper-slide car-slide">
+        <img src="{% static 'image/fleetcar1.png' %}" alt="Mercedes" class="car-img">
+        <h3>Mercedes Benz</h3>
+        <div class="stars">★★★★★</div>
+        <p>Lorem ipsum dolor sit do amet, elit sed, adipiscing</p>
+        <div class="price">$200 <span>/ Per hour</span></div>
+        <a href="#" class="btn">+ MORE DETAILS</a>
+      </div>
+
+    </div>
+
+    <!-- Custom Pagination -->
+    <div class="car-pagination"></div>
+
+    <!-- Custom Arrows -->
+    <div class="car-next">›</div>
+    <div class="car-prev">‹</div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    var swiper = new Swiper(".car-swiper", {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      loop: true,
+      grabCursor: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".car-pagination",
+        clickable: true,
+        bulletClass: "car-pagination-bullet",
+        bulletActiveClass: "car-pagination-bullet-active",
+        renderBullet: function (index, className) {
+          return '<span class="' + className + '">' + (index + 1) + "</span>";
+        },
+      },
+      navigation: {
+        nextEl: ".car-next",
+        prevEl: ".car-prev",
+      },
+      breakpoints: {
+        320: { slidesPerView: 1, spaceBetween: 10 },
+        768: { slidesPerView: 2, spaceBetween: 20 },
+        1024: { slidesPerView: 3, spaceBetween: 30 }
+      }
+    });
+  </script>
+
+ <!-- Banner Section -->
+  <section class="banner">
+    <div class="overlay">
+      <div class="banner-content">
+        <h1>Save Money With<br>Our Rental</h1>
+        <div class="contact" id="openPopup">
+          <i class="icon">🎧</i>
+          <span>Phone: (012) 345 6789 0123</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup Box -->
+  <div class="popup" id="myPopup">
+    <p>https://luxedrive.qodeinteractive.com wants to open this application.</p>
+    <label><input type="checkbox"> Always allow luxedrive.qodeinteractive.com to open links of this type in the associated app</label>
+    <div class="popup-buttons">
+      <button class="ok-btn" onclick="closePopup()">Open Pick an app</button>
+      <button class="cancel-btn" onclick="closePopup()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const popup = document.getElementById("myPopup");
+    const openBtn = document.getElementById("openPopup");
+
+    openBtn.onclick = function() {
+      popup.style.display = "block";
+    }
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+  </script>
+
+<!-- pragraph page -->
+<div class="container">
+    <!-- Left Content -->
+    <div class="left">
+      <h1>
+        What We Provide Is The Luxury <br>
+        Transport And Comfortable <br>
+        Experience For You
+      </h1>
+    </div>
+
+    <!-- Right Content -->
+    <div class="right">
+      <p>
+        Vivamus arcu felis bibendum ut tristique et egestas. Ultricies leo intege in malesuada nunc vel risus commodo. 
+        Sapien nec sagittis aliquam male bibendum arcu vitae lorem sed.
+      </p>
+
+      <ul>
+        <li>Consectetur adipiscing elit, sed do eiusmod tempo</li>
+        <li>Ut enim ad minima veniam, quis nostrum</li>
+        <li>Temporibus autem quibusdam et aut officiis aut</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- Four image caard -->
+<div class="gallery">
+    <div class="item1"><img src="{% static 'image/item1.png' %}" alt="Image 1"></div>
+    <div class="item2"><img src="{% static 'image/item2.png' %}" alt="Image 2"></div>
+    <div class="item3"><img src="{% static 'image/item3.png' %}" alt="Image 3"></div>
+    <div class="item4"><img src="{% static 'image/item4.png' %}" alt="Image 4"></div>
+  </div> 
+
+
+<!-- logo section -->
+  <div class="logo-row">
+    <div class="logo"><img src="{% static 'image/logo1.png' %}" alt="Deer Logo"></div>
+    <div class="logo"><img src="{% static 'image/logo2.png' %}" alt="Toucan Logo"></div>
+    <div class="logo"><img src="{% static 'image/logo3.png' %}" alt="Horse Logo"></div>
+    <div class="logo"><img src="{% static 'image/logo4.png' %}" alt="Rena Logo"></div>
+    <div class="logo"><img src="{% static 'image/logo5.png' %}" alt="Deer Logo 2"></div>
+  </div>
+
+<!-- comfort section -->
+<section class="comfort-section">
+    <div class="text-content">
+      <h2>We Care About Your<br>Comfort And Safety</h2>
+      <p class="subtitle">BEST DRIVERS</p>
+      <p class="description">
+        Lorem ipsum dolor sit amet, consectetur adipiscing <br> elit, sed do eiusmod tempor incididunt ut labore et <br> dolore magna aliqua. Ut enim ad minim veniam, quis <br> nostrud exercitation ullamco laboris nisi ut aliquip ex ex
+         ea commodo consequat irure dolor lorem.
+      </p>
+      <!-- <button class="btn">+ VIEW MORE</button> -->
+      <a href="{% url 'fleet_standard' %}" class="btn">+ VIEW MORE</a>
+    </div>
+    <div class="image-content">
+      <img src="{% static 'image/drive1.png' %}" alt="Driver">
+    </div>
+  </section> 
+  
+<!-- Row Section -->
+<section class="features">
+    <div class="feature-box">
+      <h3>Deals For Every Budget</h3>
+      <p>Corporis suscipit laboriosa, nisi ut aliquid ex commodi vel conset? Et harum quidem est.</p>
+      <a href="#" class="view-more">+ VIEW MORE</a>
+    </div>
+
+    <div class="feature-box">
+      <h3>Cleanliness & Comfort</h3>
+      <p>Corporis suscipit laboriosa, nisi ut aliquid ex commodi vel conset? Et harum quidem est.</p>
+      <a href="#" class="view-more">+ VIEW MORE</a>
+    </div>
+
+    <div class="feature-box">
+      <h3>Best Prices Guaranteed</h3>
+      <p>Corporis suscipit laboriosa, nisi ut aliquid ex commodi vel conset? Et harum quidem est.</p>
+      <a href="#" class="view-more">+ VIEW MORE</a>
+    </div>
+
+    <div class="feature-box">
+      <h3>24/7 Order Available</h3>
+      <p>Corporis suscipit laboriosa, nisi ut aliquid ex commodi vel conset? Et harum quidem est.</p>
+      <a href="#" class="view-more">+ VIEW MORE</a>
+    </div>
+
+    <div class="feature-box">
+      <h3>Professional Drivers</h3>
+      <p>Corporis suscipit laboriosa, nisi ut aliquid ex commodi vel conset? Et harum quidem est.</p>
+      <a href="#" class="view-more">+ VIEW MORE</a>
+    </div>
+
+    <div class="feature-box">
+      <h3>Fast Car Delivery</h3>
+      <p>Corporis suscipit laboriosa, nisi ut aliquid ex commodi vel conset? Et harum quidem est.</p>
+      <a href="#" class="view-more">+ VIEW MORE</a>
+    </div>
+  </section>
+
+<!--Adult image -->
+ <section class="adult">
+    <div class="adult-content">
+      <!-- <h1>Welcome</h1>
+      <p>Your Tagline Goes Here</p>
+      <button class="btn">Get Started</button> -->
+    </div>
+  </section>
+  
+<!-- small image section -->
+ <section class="blog-section">
+    <div class="section-header">
+      <h2>Our Blog Recent Articles</h2>
+      <p class="subtitle">ALL ABOUT CARS</p>
+    </div>
+
+    <div class="blog-grid">
+      <!-- Article 1 -->
+      <div class="blog-item">
+        <img src="{% static 'image/small1.png' %}" alt="Sport Cars">
+        <div class="content1">
+          <h3>Sport Cars And Their Constant Urge To Test Technology</h3>
+          <p class="meta">MAR 3, 2022 / FRESH, ROAD</p>
+        </div>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="blog-item">
+        <img src="{% static 'image/small2.png' %}" alt="Car Seats">
+        <div class="content1">
+          <h3>The Finest Seats For Your Car And Where To Find Them Today</h3>
+          <p class="meta">MAR 10, 2022 / FRESH, ROAD</p>
+        </div>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="blog-item">
+        <img src="{% static 'image/small3.png' %}" alt="Save Money">
+        <div class="content1">
+          <h3>How To Save Your Money & Time – Work While Being Driven</h3>
+          <p class="meta">MAR 15, 2022 / FRESH, ROAD</p>
+        </div>
+      </div>
+
+      <!-- Article 4 -->
+      <div class="blog-item">
+        <img src="{% static 'image/small4.png' %}" alt="Car Rims">
+        <div class="content1">
+          <h3>A Review Of New Modern Designed Rims & The Overall Look</h3>
+          <p class="meta">MAR 19, 2022 / FRESH, ROAD</p>
+        </div>
+      </div>
+
+      <!-- Article 5 -->
+      <div class="blog-item">
+        <img src="{% static 'image/small5.png' %}" alt="Car Interior">
+        <div class="content1">
+          <h3>The Interior Of Modern Fast Cars And Their New Functionality</h3>
+          <p class="meta">MAR 25, 2022 / FRESH, ROAD</p>
+        </div>
+      </div>
+
+      <!-- Article 6 -->
+      <div class="blog-item">
+        <img src="{% static 'image/small6.png' %}" alt="Car Rent">
+        <div class="content1">
+          <h3>Best Car Rent And Professional Services For The Important Days</h3>
+          <p class="meta">MAR 30, 2022 / FRESH, ROAD</p>
+        </div>
+      </div>
+    </div>
+  </section> 
+  
+<!-- rentel section -->
+<section class="rentel1">
+    <div class="lay">
+      <div class="rentel1-text">
+        <h1>Get 15% Off Your Rental!<br>Choose Your Model</h1>
+      </div>
+      </div>
+  </section> 
+
+
+  <!-- drow image section -->
+  <section class="pricing">
+    <div class="card">
+      <div class="card-header">
+        <img src="{% static 'image/h1-img9.png' %}" alt="Superb Car">
+        <h2>Superb</h2>
+        <p class="price"><span>$140</span> /per day</p>
+      </div>
+      <ul class="features1">
+        <li>✔ Leo urna molestie at elem</li>
+        <li>✔ Quisque non tellu si</li>
+        <li>✔ Pretium lectus quam id li</li>
+        <li>✔ Lorem ipsum 24/7</li>
+      </ul>
+      <button class="btn">+ BOOK NOW</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <img src="{% static 'image/h1-img11.png' %}" alt="Luxury Car">
+        <h2>Luxury</h2>
+        <p class="price"><span>$150</span> /per day</p>
+      </div>
+      <ul class="features1">
+        <li>✔ Leo urna molestie at elem</li>
+        <li>✔ Quisque non tellu si</li>
+        <li>✔ Pretium lectus quam id li</li>
+        <li>✔ Lorem ipsum 24/7</li>
+      </ul>
+      <button class="btn">+ BOOK NOW</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <img src="{% static 'image/h1-img10.png' %}" alt="Premium Car">
+        <h2>Premium</h2>
+        <p class="price"><span>$190</span> /per day</p>
+      </div>
+      <ul class="features1">
+        <li>✔ Leo urna molestie at elem</li>
+        <li>✔ Quisque non tellu si</li>
+        <li>✔ Pretium lectus quam id li</li>
+        <li>✔ Lorem ipsum 24/7</li>
+      </ul>
+      <button class="btn">+ BOOK NOW</button>
+    </div>
+  </section>   
+
+<!-- footer section  -->
+<footer class="footer">
+  <!-- ===== Top Info Section ===== -->
+  <div class="top-footer">
+    <div class="info-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <!-- Location clickable -->
+      <p>
+        <a href="https://www.google.com/maps?q=11+Rue+de+la+Mutualité,+92400+Paris" target="_blank" class="location-link">
+          11 Rue de la Mutualité,<br>92400 Paris
+        </a>
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-solid fa-headset"></i>
+      <!-- Phone clickable -->
+      <p>
+        <a href="tel:+33123456789" class="phone-link">Phone: (012) 345 6789 0123</a>
+        Email: luxe@example.com
+      </p>
+    </div>
+    <div class="info-box">
+      <i class="fa-regular fa-clock"></i>
+      <p>Mon-Sat 09:00–23:00;<br>Sunday is closed.</p>
+    </div>
+  </div>
+
+  <!-- ===== Middle Section ===== -->
+<div class="middle-footer">
+  <div class="footer-col">
+    <h3>LUXEDRIVE</h3>
+    <p>
+      Justo odio dignissimos ducimus qui blanditiis voluptatum <br> deleniti
+      corrupti quos dolores et quas molestias sint.
+    </p>
+    <p class="call">
+      CALL CENTER: 
+      <a href="tel:+3972563829" class="phone-link">+397 256 38 29</a>
+    </p>
+  </div>
+
+  <div class="footer-col">
+    <h3>Quick links</h3>
+    <ul class="quick-links">
+      <li><a href="#">How we work</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h3>Our Services</h3>
+    <ul>
+      <li><a href="#">Corporate Travels</a></li>
+      <li><a href="#">Special Events</a></li>
+      <li><a href="#">Airport Transport</a></li>
+      <li><a href="#">Wedding Limousine</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== Bottom Section ===== -->
+<div class="bottom-footer">
+  <p style="margin-right:10px; font-size:17px;">© 2023 Qode Interactive, All Rights Reserved</p>
+</div>
+</footer>
+
+
+
+
+
+
+
+{% endblock %}

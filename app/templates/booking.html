@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Page</title>
+</head>
+<body>
+    <h2 style="font-size: 40px; font-family: verdana; font-weight: bold; border: 1px solid black; padding: 20px; background:rgb(240, 191, 191);">Book Your Ride</h2>
+
+    <form method="post">
+        <style>
+            body {
+                font-family: verdana;
+                background-color: rgb(254, 238, 238);
+                font-size: 20px;   
+            }
+        </style>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="width: 150px; padding: 7px;">Submit</button>
+    </form>
+
+    {% if success %}
+        <p style="color:green; font-size: 40px; font-family: verdana; font-weight: bold;">Booking submitted successfully!</p>
+    {% endif %}
+
+<!-- Search Form -->
+<form method="get" action="{% url 'booking_search' %}">
+    <input type="text" name="q" placeholder="Search by car, drop_date, drop_location, drop_time, id, pickup_date, pickup_location, pickup_time
+ Car..." value="{{ query|default:'' }}" style="width: 200px; padding: 8px; padding-top: 10px; margin-top: 10px;">
+    <button type="submit" style="width: 150px; padding: 9px;">Search</button>
+    <a href="{% url 'booking' %}" style="width: 200px; padding: 4px; border-radius: 4%; border: 1px solid black; background: rgb(245, 242, 242); text-decoration: none;">Reset</a>
+</form>
+
+{% if message %}
+    <p style="color:red;">{{ message }}</p>
+{% endif %}
+
+
+<!-- Table showing all bookings -->
+<table border="2" style="margin-top:20px; color: rgb(36, 35, 35); font-size: 20px;">
+    <thead>
+        <tr>
+            <th>Car</th>
+            <th>Pickup Location</th>
+            <th>Pickup Date</th>
+            <th>Pickup Time</th>
+            <th>Drop Location</th>
+            <th>Drop Date</th>
+            <th>Drop Time</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.car }}</td>
+            <td>{{ booking.pickup_location }}</td>
+            <td>{{ booking.pickup_date }}</td>
+            <td>{{ booking.pickup_time }}</td>
+            <td>{{ booking.drop_location }}</td>
+            <td>{{ booking.drop_date }}</td>
+            <td>{{ booking.drop_time }}</td>
+            <td>
+                <a href="{% url 'booking_edit' booking.id %}">Edit</a> |
+                <a href="{% url 'booking_delete' booking.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">No bookings yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+</body>
+</html>
+
